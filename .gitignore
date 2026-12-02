@@ -1,0 +1,46 @@
+# Maven build output
+target/
+*.class
+*.jar
+*.war
+
+# University submission files
+submission/
+test-reports/
+screenshots/
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+application-local.yml
+ngrok.yml
+*.pem
+*.key
+*.p12
+*.jks
+
+# IDE configuration
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+*.iml
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Database backups
+dump/
+backups/

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="TicketHub Event Reservation System">
+
+    <title>TicketHub - Event Reservations</title>
+
+    <link rel="stylesheet" href="/assets/styles.css">
+
+    <script src="/assets/app.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">TH</span>
+            <span>TicketHub</span>
+        </a>
+
+        <div class="header-actions">
+
+            <button id="themeButton"
+                    type="button"
+                    class="btn btn-secondary">
+                Dark mode
+            </button>
+
+            <span id="userBadge" class="user-badge" hidden>
+            </span>
+
+            <button id="logoutButton"
+                    type="button"
+                    class="btn btn-danger"
+                    hidden>
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <div id="notification"
+         class="notification"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <!-- AUTHENTICATION -->
+
+    <section id="authSection" class="auth-layout">
+
+        <div class="welcome-panel">
+
+            <span class="eyebrow">WELCOME TO TICKETHUB</span>
+
+            <h1>Your next experience starts here.</h1>
+
+            <p>
+                Discover events, reserve tickets and manage
+                your bookings from any device.
+            </p>
+
+            <div class="feature-list">
+
+                <div>Discover exciting events</div>
+
+                <div>Secure ticket reservations</div>
+
+                <div>Manage bookings anytime</div>
+
+                <div>Mobile-friendly experience</div>
+
+            </div>
+
+        </div>
+
+        <div class="auth-card">
+
+            <div class="auth-tabs">
+
+                <button id="loginTab"
+                        type="button"
+                        class="tab active">
+                    Login
+                </button>
+
+                <button id="registerTab"
+                        type="button"
+                        class="tab">
+                    Register
+                </button>
+
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <h2>Welcome back</h2>
+
+                <p class="muted">
+                    Sign in to your TicketHub account.
+                </p>
+
+                <label for="loginUsername">Username</label>
+
+                <input id="loginUsername"
+                       name="username"
+                       autocomplete="username"
+                       required>
+
+                <label for="loginPassword">Password</label>
+
+                <input id="loginPassword"
+                       name="password"
+                       type="password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit"
+                        class="btn btn-primary full-width">
+                    Sign in
+                </button>
+
+                <div class="demo-accounts">
+
+                    <p class="muted">Quick account selection</p>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-demo="admin">
+                        Admin
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-demo="organizer">
+                        Organizer
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- REGISTRATION FORM -->
+
+            <form id="registerForm" hidden>
+
+                <h2>Create an account</h2>
+
+                <label for="registerName">Full name</label>
+
+                <input id="registerName"
+                       name="fullName"
+                       maxlength="100"
+                       required>
+
+                <label for="registerUsername">Username</label>
+
+                <input id="registerUsername"
+                       name="username"
+                       minlength="3"
+                       maxlength="50"
+                       autocomplete="username"
+                       required>
+
+                <label for="registerPassword">Password</label>
+
+                <input id="registerPassword"
+                       name="password"
+                       type="password"
+                       minlength="8"
+                       maxlength="64"
+                       autocomplete="new-password"
+                       required>
+
+                <p class="muted">
+                    Password must contain at least 8 characters.
+                </p>
+
+                <button type="submit"
+                        class="btn btn-primary full-width">
+                    Create customer account
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- AUTHENTICATED APPLICATION -->
+
+    <section id="appSection" hidden>
+
+        <nav id="navigation" class="navigation">
+
+            <button class="nav-button active"
+                    data-page="events">
+                Events
+            </button>
+
+            <button class="nav-button"
+                    data-page="reservations">
+                Reservations
+            </button>
+
+            <button class="nav-button"
+                    data-page="users"
+                    data-role="ADMIN"
+                    hidden>
+                Users
+            </button>
+
+            <button class="nav-button"
+                    data-page="stats"
+                    data-role="ADMIN"
+                    hidden>
+                Statistics
+            </button>
+
+            <button class="nav-button"
+                    data-page="jwt">
+                JWT Inspector
+            </button>
+
+        </nav>
+
+        <!-- EVENTS PAGE -->
+
+        <section id="eventsPage" class="page">
+
+            <div class="hero">
+
+                <span class="eyebrow">
+                    DISCOVER YOUR NEXT EXPERIENCE
+                </span>
+
+                <h1>Find your next event.</h1>
+
+                <p>
+                    Explore events and reserve your tickets.
+                </p>
+
+            </div>
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Available Events</h2>
+                    <p class="muted">Explore and manage events.</p>
+                </div>
+
+                <button id="createEventButton"
+                        class="btn btn-primary"
+                        type="button"
+                        hidden>
+                    + Create Event
+                </button>
+
+            </div>
+
+            <form id="searchForm" class="search-bar">
+
+                <input id="searchInput"
+                       name="keyword"
+                       placeholder="Search events by name or venue">
+
+                <button class="btn btn-primary"
+                        type="submit">
+                    Search
+                </button>
+
+                <button id="clearSearch"
+                        class="btn btn-secondary"
+                        type="button">
+                    Clear
+                </button>
+
+            </form>
+
+            <div id="eventsList" class="event-grid"></div>
+
+        </section>
+
+        <!-- RESERVATIONS PAGE -->
+
+        <section id="reservationsPage" class="page" hidden>
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Reservations</h2>
+                    <p class="muted">
+                        View and manage ticket reservations.
+                    </p>
+                </div>
+
+                <button id="refreshReservations"
+                        class="btn btn-secondary"
+                        type="button">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div id="reservationsList"
+                 class="reservation-list">
+            </div>
+
+        </section>
+
+        <!-- ADMIN USERS PAGE -->
+
+        <section id="usersPage" class="page" hidden>
+
+            <div class="section-header">
+
+                <div>
+                    <h2>User Management</h2>
+                    <p class="muted">
+                        Manage TicketHub user accounts.
+                    </p>
+                </div>
+
+                <button id="createUserButton"
+                        class="btn btn-primary"
+                        type="button">
+                    + Add User
+                </button>
+
+            </div>
+
+            <div id="usersList" class="table-container"></div>
+
+        </section>
+
+        <!-- ADMIN STATISTICS PAGE -->
+
+        <section id="statsPage" class="page" hidden>
+
+            <div class="section-header">
+
+                <div>
+                    <h2>System Statistics</h2>
+                    <p class="muted">
+                        Monitor events, ticket sales and revenue.
+                    </p>
+                </div>
+
+                <button id="refreshStats"
+                        class="btn btn-secondary"
+                        type="button">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div id="statsList" class="stats-grid"></div>
+
+        </section>
+
+        <!-- JWT INSPECTOR -->
+
+        <section id="jwtPage" class="page" hidden>
+
+            <div class="section-header">
+
+                <div>
+                    <h2>JWT Inspector</h2>
+                    <p class="muted">
+                        Inspect and test your authentication token.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>JWT Header</h3>
+
+                <pre id="jwtHeader"></pre>
+
+                <h3>JWT Payload</h3>
+
+                <pre id="jwtPayload"></pre>
+
+                <h3>JWT Signature</h3>
+
+                <p class="muted">
+                    The signature verifies token integrity.
+                    It is not decrypted by the browser.
+                </p>
+
+                <h3>Token Tampering Test</h3>
+
+                <p>
+                    Modify a copy of the current token and send
+                    it to the protected events endpoint.
+                </p>
+
+                <button id="tamperButton"
+                        class="btn btn-danger"
+                        type="button">
+                    Test Modified Token
+                </button>
+
+                <pre id="tamperResult"
+                     aria-live="polite">
+                </pre>
+
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<!-- REUSABLE MODAL -->
+
+<dialog id="modal" class="modal">
+
+    <div class="modal-header">
+
+        <h2 id="modalTitle"></h2>
+
+        <button id="closeModal"
+                class="btn btn-secondary"
+                type="button"
+                aria-label="Close dialog">
+            Close
+        </button>
+
+    </div>
+
+    <div id="modalBody"></div>
+
+</dialog>
+
+<footer class="footer">
+
+    <p>TicketHub - Full-Stack Ticket Reservation System</p>
+
+    <p>COSC 32133 / BECS 32263 | Lab 09</p>
+
+</footer>
+
+</body>
+
+</html>
